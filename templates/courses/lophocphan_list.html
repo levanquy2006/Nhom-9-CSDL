@@ -1,0 +1,114 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container-fluid mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3>Quản lý lớp học phần</h3>
+        <a href="{% url 'lophocphan_add' %}" class="btn btn-primary">
+            + Thêm lớp học phần
+        </a>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-success">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="card mb-3">
+        <div class="card-body">
+            <form method="GET" class="row g-2">
+                <div class="col-md-7">
+                    <input type="text"
+                           name="q"
+                           class="form-control"
+                           placeholder="Tìm mã lớp, mã môn, tên môn, giảng viên, năm học..."
+                           value="{{ tu_khoa }}">
+                </div>
+
+                <div class="col-md-3">
+                    <select name="hoc_ky" class="form-select">
+                        <option value="">-- Tất cả học kỳ --</option>
+                        <option value="1" {% if hoc_ky_dang_chon == '1' %}selected{% endif %}>Học kỳ 1</option>
+                        <option value="2" {% if hoc_ky_dang_chon == '2' %}selected{% endif %}>Học kỳ 2</option>
+                        <option value="3" {% if hoc_ky_dang_chon == '3' %}selected{% endif %}>Học kỳ hè</option>
+                    </select>
+                </div>
+
+                <div class="col-md-2 d-flex gap-2">
+                    <button type="submit" class="btn btn-primary">Tìm kiếm</button>
+                    <a href="{% url 'lophocphan_list' %}" class="btn btn-secondary">Làm mới</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-middle">
+                    <thead class="table-primary">
+                        <tr>
+                            <th>STT</th>
+                            <th>Mã lớp HP</th>
+                            <th>Môn học</th>
+                            <th>Học kỳ</th>
+                            <th>Năm học</th>
+                            <th>Giảng viên</th>
+                            <th>Lịch học</th>
+                            <th>Phòng học</th>
+                            <th>Sĩ số</th>
+                            <th>Trạng thái</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for lop in danh_sach %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td>{{ lop.ma_lop_hp }}</td>
+                            <td>
+                                {{ lop.mon_hoc.ma_mon_hoc }} -
+                                {{ lop.mon_hoc.ten_mon_hoc }}
+                            </td>
+                            <td>
+                                {% if lop.hoc_ky == '1' %}
+                                    Học kỳ 1
+                                {% elif lop.hoc_ky == '2' %}
+                                    Học kỳ 2
+                                {% else %}
+                                    Học kỳ hè
+                                {% endif %}
+                            </td>
+                            <td>{{ lop.nam_hoc }}</td>
+                            <td>{{ lop.giang_vien }}</td>
+                            <td>{{ lop.lich_hoc }}</td>
+                            <td>{{ lop.phong_hoc }}</td>
+                            <td>{{ lop.si_so_hien_tai }}/{{ lop.si_so_toi_da }}</td>
+                            <td>{{ lop.trang_thai }}</td>
+                            <td>
+                                <div class="d-flex gap-1">
+                                    <a href="{% url 'lophocphan_edit' lop.ma_lop_hp %}"
+                                       class="btn btn-warning btn-sm">Sửa</a>
+
+                                    <a href="{% url 'lophocphan_delete' lop.ma_lop_hp %}"
+                                       class="btn btn-danger btn-sm">Xóa</a>
+                                </div>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="11" class="text-center text-muted">
+                                Chưa có lớp học phần nào.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

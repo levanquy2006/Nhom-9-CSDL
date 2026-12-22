@@ -1,0 +1,153 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Quản lý đăng ký học phần{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h3 class="fw-bold">QUẢN LÝ ĐĂNG KÝ HỌC PHẦN</h3>
+        <p class="text-muted mb-0">
+            Danh sách sinh viên đăng ký học phần
+        </p>
+    </div>
+</div>
+
+<!-- TÌM KIẾM -->
+<form method="GET" class="row mb-3">
+    <div class="col-md-5">
+        <input
+            type="text"
+            name="q"
+            class="form-control"
+            placeholder="Tìm mã SV, tên SV, mã lớp hoặc tên môn học..."
+            value="{{ tu_khoa }}"
+        >
+    </div>
+
+    <div class="col-md-2">
+        <button type="submit" class="btn btn-outline-primary w-100">
+            Tìm kiếm
+        </button>
+    </div>
+
+    <div class="col-md-2">
+        <a href="{% url 'quan_ly_dang_ky' %}"
+           class="btn btn-outline-secondary w-100">
+            Làm mới
+        </a>
+    </div>
+</form>
+
+<!-- DANH SÁCH ĐĂNG KÝ -->
+<div class="card shadow-sm">
+    <div class="card-body">
+
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover align-middle">
+
+                <thead class="table-primary">
+                    <tr>
+                        <th>STT</th>
+                        <th>Mã đăng ký</th>
+                        <th>Mã sinh viên</th>
+                        <th>Họ tên sinh viên</th>
+                        <th>Mã lớp HP</th>
+                        <th>Tên môn học</th>
+                        <th>Học kỳ</th>
+                        <th>Năm học</th>
+                        <th>Ngày đăng ký</th>
+                        <th>Trạng thái</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for dk in danh_sach %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+
+                        <td>{{ dk.ma_dang_ky }}</td>
+
+                        <td>{{ dk.sinh_vien.ma_sv }}</td>
+
+                        <td>{{ dk.sinh_vien.ho_ten }}</td>
+
+                        <td>{{ dk.lop_hoc_phan.ma_lop_hp }}</td>
+
+                        <td>
+                            {{ dk.lop_hoc_phan.mon_hoc.ten_mon_hoc }}
+                        </td>
+
+                        <td>
+                            {{ dk.lop_hoc_phan.get_hoc_ky_display }}
+                        </td>
+
+                        <td>{{ dk.lop_hoc_phan.nam_hoc }}</td>
+
+                        <td>
+                            {{ dk.ngay_dang_ky|date:"d/m/Y H:i" }}
+                        </td>
+
+                        <!-- TRẠNG THÁI -->
+                        <td>
+                            {% if dk.trang_thai == 'Đã đăng ký' %}
+                                <span class="badge bg-success">
+                                    Đã đăng ký
+                                </span>
+                            {% else %}
+                                <span class="badge bg-secondary">
+                                    Đã hủy
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <!-- THAO TÁC -->
+                        <td>
+                            {% if dk.trang_thai == 'Đã đăng ký' %}
+                                <form
+                                    method="POST"
+                                    action="{% url 'admin_huy_dang_ky' dk.ma_dang_ky %}"
+                                    onsubmit="return confirm('Bạn có chắc muốn hủy đăng ký này?');"
+                                >
+                                    {% csrf_token %}
+
+                                    <button
+                                        type="submit"
+                                        class="btn btn-sm btn-danger"
+                                    >
+                                        Hủy đăng ký
+                                    </button>
+                                </form>
+                            {% else %}
+                                <span class="text-muted">
+                                    Đã xử lý
+                                </span>
+                            {% endif %}
+                        </td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="11"
+                            class="text-center text-muted py-4">
+                            Chưa có dữ liệu đăng ký học phần.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+        <!-- TỔNG SỐ -->
+        <p class="text-muted mb-0">
+            Tổng số lượt đăng ký:
+            <strong>{{ danh_sach|length }}</strong>
+        </p>
+
+    </div>
+</div>
+
+{% endblock %}

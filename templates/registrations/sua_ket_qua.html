@@ -1,0 +1,90 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Cập nhật kết quả học tập{% endblock %}
+
+{% block content %}
+
+<div class="mb-4">
+    <h3 class="fw-bold">CẬP NHẬT KẾT QUẢ HỌC TẬP</h3>
+    <p class="text-muted mb-0">
+        Chỉnh sửa điểm của sinh viên
+    </p>
+</div>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+
+        <div class="row">
+
+            <div class="col-md-6 mb-3">
+                <label class="fw-bold">Mã sinh viên</label>
+                <p>{{ ket_qua.sinh_vien.ma_sv }}</p>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label class="fw-bold">Họ tên sinh viên</label>
+                <p>{{ ket_qua.sinh_vien.ho_ten }}</p>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label class="fw-bold">Mã lớp học phần</label>
+                <p>{{ ket_qua.lop_hoc_phan.ma_lop_hp }}</p>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label class="fw-bold">Tên môn học</label>
+                <p>{{ ket_qua.lop_hoc_phan.mon_hoc.ten_mon_hoc }}</p>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            {% for field in form %}
+
+                <div class="mb-3">
+
+                    <label class="form-label fw-bold">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% if field.errors %}
+                        <div class="text-danger small">
+                            {{ field.errors }}
+                        </div>
+                    {% endif %}
+
+                </div>
+
+            {% endfor %}
+
+            <div class="d-flex gap-2">
+
+                <button type="submit" class="btn btn-primary">
+                    Lưu kết quả
+                </button>
+
+                <a href="{% url 'quan_ly_ket_qua' %}"
+                   class="btn btn-secondary">
+                    Quay lại
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

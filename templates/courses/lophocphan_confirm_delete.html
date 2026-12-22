@@ -1,0 +1,32 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="card shadow-sm">
+        <div class="card-header bg-danger text-white">
+            <h4 class="mb-0">Xác nhận xóa lớp học phần</h4>
+        </div>
+
+        <div class="card-body">
+            <p>
+                Bạn có chắc chắn muốn xóa lớp học phần
+                <strong>{{ lop_hp.ma_lop_hp }}</strong>
+                - {{ lop_hp.mon_hoc.ten_mon_hoc }} không?
+            </p>
+
+            <form method="POST">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger">
+                    Xác nhận xóa
+                </button>
+
+                <a href="{% url 'lophocphan_list' %}"
+                   class="btn btn-secondary">
+                    Hủy
+                </a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

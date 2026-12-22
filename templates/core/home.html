@@ -1,0 +1,273 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Tổng quan - Quản lý đăng ký học phần{% endblock %}
+
+{% block content %}
+
+<style>
+    .dashboard-header {
+        background: linear-gradient(135deg, #123b70, #2878c7);
+        color: white;
+        border-radius: 16px;
+        padding: 30px;
+        margin-bottom: 25px;
+    }
+
+    .stat-card {
+        border: none;
+        border-radius: 14px;
+        transition: transform 0.2s;
+        height: 100%;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .stat-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 23px;
+    }
+
+    .stat-number {
+        font-size: 30px;
+        font-weight: 700;
+        color: #183b65;
+    }
+
+    .dashboard-panel {
+        border: none;
+        border-radius: 14px;
+    }
+
+    .quick-link {
+        text-decoration: none;
+        color: #183b65;
+        display: block;
+        padding: 18px;
+        border: 1px solid #e9edf3;
+        border-radius: 12px;
+        transition: 0.2s;
+        height: 100%;
+    }
+
+    .quick-link:hover {
+        background: #f0f6ff;
+        border-color: #9dc5f5;
+        color: #0d6efd;
+    }
+</style>
+
+<!-- TIÊU ĐỀ -->
+<div class="dashboard-header shadow-sm">
+    <h3 class="fw-bold mb-2">
+        Chào mừng, {{ user.username }}!
+    </h3>
+    <p class="mb-0">
+        Hệ thống quản lý và đăng ký học phần
+        - Trường Đại học Công nghệ Giao thông Vận tải
+    </p>
+</div>
+
+<!-- THỐNG KÊ -->
+<div class="row g-4 mb-4">
+
+    <div class="col-md-6 col-xl-3">
+        <div class="card stat-card shadow-sm">
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <p class="text-muted mb-2">Tổng sinh viên</p>
+                        <div class="stat-number">
+                            {{ tong_sinh_vien }}
+                        </div>
+                    </div>
+                    <div class="stat-icon bg-primary-subtle">
+                        👨‍🎓
+                    </div>
+                </div>
+                <small class="text-muted">Số sinh viên trong hệ thống</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-xl-3">
+        <div class="card stat-card shadow-sm">
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <p class="text-muted mb-2">Tổng môn học</p>
+                        <div class="stat-number">
+                            {{ tong_mon_hoc }}
+                        </div>
+                    </div>
+                    <div class="stat-icon bg-success-subtle">
+                        📚
+                    </div>
+                </div>
+                <small class="text-muted">Số môn học hiện có</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-xl-3">
+        <div class="card stat-card shadow-sm">
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <p class="text-muted mb-2">Lớp học phần</p>
+                        <div class="stat-number">
+                            {{ tong_lop_hoc_phan }}
+                        </div>
+                    </div>
+                    <div class="stat-icon bg-warning-subtle">
+                        🏫
+                    </div>
+                </div>
+                <small class="text-muted">Tổng lớp học phần</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-xl-3">
+        <div class="card stat-card shadow-sm">
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <p class="text-muted mb-2">Lượt đăng ký</p>
+                        <div class="stat-number">
+                            {{ tong_luot_dang_ky }}
+                        </div>
+                    </div>
+                    <div class="stat-icon bg-info-subtle">
+                        📝
+                    </div>
+                </div>
+                <small class="text-muted">Lượt đăng ký đang hiệu lực</small>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- CHỨC NĂNG NHANH -->
+<div class="card dashboard-panel shadow-sm mb-4">
+    <div class="card-body p-4">
+        <h5 class="fw-bold mb-3">Chức năng nhanh</h5>
+
+        <div class="row g-3">
+
+            <div class="col-md-4">
+                <a href="{% url 'lop_hoc_phan_dang_ky' %}"
+                   class="quick-link">
+                    <h5>🔍 Tra cứu học phần</h5>
+                    <p class="text-muted mb-0">
+                        Tìm kiếm lớp học phần đang mở.
+                    </p>
+                </a>
+            </div>
+
+            <div class="col-md-4">
+                <a href="{% url 'dang_ky_cua_toi' %}"
+                   class="quick-link">
+                    <h5>📋 Học phần của tôi</h5>
+                    <p class="text-muted mb-0">
+                        Xem và quản lý học phần đã đăng ký.
+                    </p>
+                </a>
+            </div>
+
+            <div class="col-md-4">
+                <a href="{% url 'lophocphan_list' %}"
+                   class="quick-link">
+                    <h5>🏫 Quản lý lớp học phần</h5>
+                    <p class="text-muted mb-0">
+                        Xem danh sách các lớp học phần.
+                    </p>
+                </a>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- DANH SÁCH LỚP HỌC PHẦN -->
+<div class="card dashboard-panel shadow-sm">
+    <div class="card-body p-4">
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="fw-bold mb-0">Danh sách lớp học phần</h5>
+            <a href="{% url 'lop_hoc_phan_dang_ky' %}"
+               class="btn btn-outline-primary btn-sm">
+                Xem tất cả
+            </a>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Mã lớp HP</th>
+                        <th>Tên môn học</th>
+                        <th>Học kỳ</th>
+                        <th>Giảng viên</th>
+                        <th>Sĩ số</th>
+                        <th>Trạng thái</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for lop in lop_hoc_phan_moi %}
+                    <tr>
+                        <td class="fw-semibold">
+                            {{ lop.ma_lop_hp }}
+                        </td>
+                        <td>
+                            {{ lop.mon_hoc.ten_mon_hoc }}
+                        </td>
+                        <td>
+                            {{ lop.hoc_ky }}
+                        </td>
+                        <td>
+                            {{ lop.giang_vien }}
+                        </td>
+                        <td>
+                            {{ lop.si_so_hien_tai }}/{{ lop.si_so_toi_da }}
+                        </td>
+                        <td>
+                            {% if lop.trang_thai == 'Đang mở' %}
+                                <span class="badge bg-success">
+                                    Đang mở
+                                </span>
+                            {% elif lop.trang_thai == 'Đã đóng' %}
+                                <span class="badge bg-danger">
+                                    Đã đóng
+                                </span>
+                            {% else %}
+                                <span class="badge bg-secondary">
+                                    Đã kết thúc
+                                </span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-center text-muted py-4">
+                            Chưa có lớp học phần nào.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

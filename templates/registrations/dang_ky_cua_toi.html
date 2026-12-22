@@ -1,0 +1,122 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container-fluid mt-4">
+
+    <h3 class="mb-3">Học phần của tôi</h3>
+
+    <div class="card mb-3">
+        <div class="card-body">
+            <h5>Thông tin sinh viên</h5>
+            <p class="mb-1">
+                Mã sinh viên: <strong>{{ sinh_vien.ma_sv }}</strong>
+            </p>
+            <p class="mb-0">
+                Họ và tên: <strong>{{ sinh_vien.ho_ten }}</strong>
+            </p>
+        </div>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-info">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="card">
+        <div class="card-body">
+
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-middle">
+
+                    <thead class="table-primary">
+                        <tr>
+                            <th>STT</th>
+                            <th>Mã đăng ký</th>
+                            <th>Mã lớp HP</th>
+                            <th>Môn học</th>
+                            <th>Số tín chỉ</th>
+                            <th>Học kỳ</th>
+                            <th>Năm học</th>
+                            <th>Ngày đăng ký</th>
+                            <th>Trạng thái</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for dk in danh_sach %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td>{{ dk.ma_dang_ky }}</td>
+                            <td>{{ dk.lop_hoc_phan.ma_lop_hp }}</td>
+                            <td>{{ dk.lop_hoc_phan.mon_hoc.ten_mon_hoc }}</td>
+                            <td>{{ dk.lop_hoc_phan.mon_hoc.so_tin_chi }}</td>
+
+                            <td>
+                                {% if dk.lop_hoc_phan.hoc_ky == '1' %}
+                                    Học kỳ 1
+                                {% elif dk.lop_hoc_phan.hoc_ky == '2' %}
+                                    Học kỳ 2
+                                {% else %}
+                                    Học kỳ hè
+                                {% endif %}
+                            </td>
+
+                            <td>{{ dk.lop_hoc_phan.nam_hoc }}</td>
+                            <td>{{ dk.ngay_dang_ky|date:"d/m/Y H:i" }}</td>
+                            <td>
+                                {% if dk.trang_thai == 'Đã đăng ký' %}
+                                    <span class="badge bg-success">
+                                        Đã đăng ký
+                                    </span>
+                                {% else %}
+                                    <span class="badge bg-secondary">
+                                        Đã hủy
+                                    </span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {% if dk.trang_thai == 'Đã đăng ký' %}
+                                    <form method="POST"
+                                          action="{% url 'huy_dang_ky' dk.ma_dang_ky %}"
+                                          onsubmit="return confirm('Bạn chắc chắn muốn hủy đăng ký này?');">
+                                        {% csrf_token %}
+                                        <button type="submit"
+                                                class="btn btn-danger btn-sm">
+                                            Hủy đăng ký
+                                        </button>
+                                    </form>
+                                {% else %}
+                                    <span class="text-muted">Không có</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+
+                        {% empty %}
+                        <tr>
+                            <td colspan="10"
+                                class="text-center text-muted py-4">
+                                Bạn chưa có đăng ký học phần nào.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+
+            <a href="{% url 'lop_hoc_phan_dang_ky' %}"
+               class="btn btn-primary">
+                Tra cứu lớp học phần
+            </a>
+
+        </div>
+    </div>
+
+</div>
+{% endblock %}

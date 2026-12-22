@@ -1,0 +1,148 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Quản lý kết quả học tập{% endblock %}
+
+{% block content %}
+
+<div class="mb-4">
+    <h3 class="fw-bold">QUẢN LÝ KẾT QUẢ HỌC TẬP</h3>
+    <p class="text-muted mb-0">
+        Danh sách điểm và kết quả học tập của sinh viên
+    </p>
+</div>
+
+<!-- TÌM KIẾM -->
+<form method="GET" class="row mb-3">
+
+    <div class="col-md-5">
+        <input
+            type="text"
+            name="q"
+            class="form-control"
+            placeholder="Tìm mã SV, tên SV, mã lớp hoặc tên môn học..."
+            value="{{ tu_khoa }}"
+        >
+    </div>
+
+    <div class="col-md-2">
+        <button type="submit" class="btn btn-outline-primary w-100">
+            Tìm kiếm
+        </button>
+    </div>
+
+    <div class="col-md-2">
+        <a href="{% url 'quan_ly_ket_qua' %}"
+           class="btn btn-outline-secondary w-100">
+            Làm mới
+        </a>
+    </div>
+
+</form>
+
+<!-- BẢNG KẾT QUẢ -->
+<div class="card shadow-sm">
+    <div class="card-body">
+
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-hover align-middle">
+
+                <thead class="table-primary">
+                    <tr>
+                        <th>STT</th>
+                        <th>Mã sinh viên</th>
+                        <th>Họ tên sinh viên</th>
+                        <th>Mã lớp HP</th>
+                        <th>Môn học</th>
+                        <th>Chuyên cần</th>
+                        <th>Giữa kỳ</th>
+                        <th>Cuối kỳ</th>
+                        <th>Tổng kết</th>
+                        <th>Kết quả</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for kq in danh_sach %}
+
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+
+                        <td>{{ kq.sinh_vien.ma_sv }}</td>
+
+                        <td>{{ kq.sinh_vien.ho_ten }}</td>
+
+                        <td>{{ kq.lop_hoc_phan.ma_lop_hp }}</td>
+
+                        <td>
+                            {{ kq.lop_hoc_phan.mon_hoc.ten_mon_hoc }}
+                        </td>
+
+                        <td>{{ kq.diem_chuyen_can|default:"-" }}</td>
+
+                        <td>{{ kq.diem_giua_ky|default:"-" }}</td>
+
+                        <td>{{ kq.diem_cuoi_ky|default:"-" }}</td>
+
+                        <td>
+                            <strong>
+                                {{ kq.diem_tong_ket|default:"-" }}
+                            </strong>
+                        </td>
+
+                        <td>
+                            {% if kq.ket_qua == 'Đạt' %}
+                                <span class="badge bg-success">
+                                    Đạt
+                                </span>
+                            {% elif kq.ket_qua %}
+                                <span class="badge bg-danger">
+                                    {{ kq.ket_qua }}
+                                </span>
+                            {% else %}
+                                <span class="badge bg-secondary">
+                                    Chưa có
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <a
+                                href="{% url 'sua_ket_qua' kq.ma_ket_qua %}"
+                                class="btn btn-sm btn-warning"
+                            >
+                                Sửa điểm
+                            </a>
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="11"
+                            class="text-center text-muted py-4">
+                            Chưa có dữ liệu kết quả học tập.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <p class="text-muted mb-0">
+            Tổng số kết quả:
+            <strong>{{ danh_sach|length }}</strong>
+        </p>
+
+    </div>
+</div>
+
+{% endblock %}

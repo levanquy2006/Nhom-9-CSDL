@@ -1,0 +1,156 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Quản lý khoa{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <!-- Tiêu đề -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h3 class="fw-bold text-primary mb-1">
+                Quản lý khoa
+            </h3>
+            <p class="text-muted mb-0">
+                Quản lý danh sách các khoa trong trường
+            </p>
+        </div>
+
+        <a href="{% url 'khoa_add' %}" class="btn btn-primary">
+            + Thêm khoa
+        </a>
+    </div>
+
+    <!-- Thông tin tổng quan -->
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <p class="text-muted mb-1">Tổng số khoa</p>
+                    <h3 class="fw-bold text-primary mb-0">
+                        {{ danh_sach.count }}
+                    </h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tìm kiếm -->
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body">
+            <form method="GET" action="{% url 'khoa_list' %}">
+                <div class="row g-2">
+                    <div class="col-md-10">
+                        <input
+                            type="text"
+                            name="q"
+                            class="form-control"
+                            placeholder="Nhập mã khoa hoặc tên khoa cần tìm..."
+                            value="{{ tu_khoa }}"
+                        >
+                    </div>
+
+                    <div class="col-md-2 d-grid">
+                        <button type="submit" class="btn btn-primary">
+                            Tìm kiếm
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Bảng danh sách -->
+    <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white py-3">
+            <h5 class="fw-bold mb-0">
+                Danh sách khoa
+            </h5>
+        </div>
+
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover table-bordered align-middle mb-0">
+
+                    <thead class="table-primary">
+                        <tr>
+                            <th class="text-center" style="width: 70px;">STT</th>
+                            <th style="width: 180px;">Mã khoa</th>
+                            <th>Tên khoa</th>
+                            <th>Mô tả</th>
+                            <th class="text-center" style="width: 180px;">Thao tác</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for khoa in danh_sach %}
+                        <tr>
+                            <td class="text-center">
+                                {{ forloop.counter }}
+                            </td>
+
+                            <td class="fw-semibold">
+                                {{ khoa.ma_khoa }}
+                            </td>
+
+                            <td>
+                                {{ khoa.ten_khoa }}
+                            </td>
+
+                            <td>
+                                {{ khoa.mo_ta|default:"Chưa có mô tả" }}
+                            </td>
+
+                            <td class="text-center">
+                                <a
+                                    href="{% url 'khoa_edit' khoa.ma_khoa %}"
+                                    class="btn btn-warning btn-sm"
+                                >
+                                    Sửa
+                                </a>
+
+                                <form
+                                    method="POST"
+                                    action="{% url 'khoa_delete' khoa.ma_khoa %}"
+                                    class="d-inline"
+                                    onsubmit="return confirm('Bạn có chắc chắn muốn xóa khoa này không?');"
+                                >
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-danger btn-sm">
+                                        Xóa
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+
+                        {% empty %}
+                        <tr>
+                            <td colspan="5" class="text-center py-5">
+                                <div class="text-muted">
+                                    <h6>Chưa có dữ liệu khoa</h6>
+                                    <p class="mb-3">
+                                        Bạn có thể thêm khoa mới để bắt đầu quản lý.
+                                    </p>
+                                    <a href="{% url 'khoa_add' %}" class="btn btn-primary btn-sm">
+                                        + Thêm khoa
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+        </div>
+
+        <div class="card-footer bg-white text-muted">
+            Tổng số bản ghi: {{ danh_sach.count }}
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
