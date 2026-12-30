@@ -1,3 +1,4 @@
+
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
 from django.db.models import Q
@@ -12,8 +13,6 @@ from .forms import (
     LopHanhChinhForm,
     SinhVienForm,
 )
-
-TRANG_THAI_SV_HOP_LE = {'DangHoc', 'BaoLuu', 'TotNghiep', 'ThoiHoc'}
 
 # =====================================
 # QUAN LY KHOA
@@ -298,7 +297,6 @@ def lop_delete(request, ma_lop):
 
     return redirect('lop_list')
 
-
 # =========================
 # QUẢN LÝ SINH VIÊN
 # =========================
@@ -306,7 +304,6 @@ def lop_delete(request, ma_lop):
 @admin_required
 def sinhvien_list(request):
     tu_khoa = request.GET.get('q', '').strip()
-    trang_thai = request.GET.get('trang_thai', '').strip()
 
     sinhviens = SinhVien.objects.select_related(
         'ma_lop',
@@ -320,17 +317,12 @@ def sinhvien_list(request):
             Q(ho_ten__icontains=tu_khoa) |
             Q(email__icontains=tu_khoa) |
             Q(so_dien_thoai__icontains=tu_khoa) |
-            Q(ma_lop__ten_lop__icontains=tu_khoa) |
-            Q(trang_thai__icontains=tu_khoa)
+            Q(ma_lop__ten_lop__icontains=tu_khoa)
         )
-
-    if trang_thai in TRANG_THAI_SV_HOP_LE:
-        sinhviens = sinhviens.filter(trang_thai=trang_thai)
 
     return render(request, 'students/sinhvien_list.html', {
         'sinhviens': sinhviens,
         'tu_khoa': tu_khoa,
-        'trang_thai_dang_chon': trang_thai,
     })
 
 
@@ -347,7 +339,7 @@ def sinhvien_add(request):
             except IntegrityError:
                 messages.error(
                     request,
-                    'Không thể thêm sinh viên. Kiểm tra mã SV, trạng thái (DangHoc/BaoLuu/TotNghiep/ThoiHoc) hoặc ràng buộc dữ liệu.'
+                    'Không thể thêm sinh viên. Mã sinh viên có thể đã tồn tại hoặc dữ liệu không hợp lệ.'
                 )
     else:
         form = SinhVienForm()

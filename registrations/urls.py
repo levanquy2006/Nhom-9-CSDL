@@ -1,6 +1,5 @@
-
 from django.urls import path
-from . import views
+from . import api_views, views
 
 urlpatterns = [
     path(
@@ -19,35 +18,70 @@ urlpatterns = [
         name='huy_dang_ky'
     ),
     path(
-    'quan-ly/',
-    views.quan_ly_dang_ky,
-    name='quan_ly_dang_ky'
-),
-path(
-    'admin-huy/<int:ma_dang_ky>/',
-    views.admin_huy_dang_ky,
-    name='admin_huy_dang_ky'
-),
-path(
-    'ket-qua/',
-    views.quan_ly_ket_qua,
-    name='quan_ly_ket_qua'
-),
+        'chuyen-lop/<int:ma_dang_ky>/',
+        views.chuyen_lop_hoc_phan,
+        name='chuyen_lop_hoc_phan'
+    ),
+    path(
+        'quan-ly/',
+        views.quan_ly_dang_ky,
+        name='quan_ly_dang_ky'
+    ),
+    path(
+        'admin-huy/<int:ma_dang_ky>/',
+        views.admin_huy_dang_ky,
+        name='admin_huy_dang_ky'
+    ),
+    path(
+        'ket-qua/',
+        views.quan_ly_ket_qua,
+        name='quan_ly_ket_qua'
+    ),
+    path(
+        'ket-qua/sua/<int:ma_ket_qua>/',
+        views.sua_ket_qua,
+        name='sua_ket_qua'
+    ),
+    path(
+        'quan-ly-hoc-phi/',
+        views.quan_ly_hoc_phi,
+        name='quan_ly_hoc_phi'
+    ),
+    path(
+        'cap-nhat-hoc-phi/<int:ma_hoc_phi>/',
+        views.cap_nhat_hoc_phi,
+        name='cap_nhat_hoc_phi'
+    ),
 
-path(
-    'ket-qua/sua/<int:ma_ket_qua>/',
-    views.sua_ket_qua,
-    name='sua_ket_qua'
-),
-path(
-    'quan-ly-hoc-phi/',
-    views.quan_ly_hoc_phi,
-    name='quan_ly_hoc_phi'
-),
-
-path(
-    'cap-nhat-hoc-phi/<int:ma_hoc_phi>/',
-    views.cap_nhat_hoc_phi,
-    name='cap_nhat_hoc_phi'
-),
+    # REST API JSON
+    path(
+        'api/lop-hoc-phan/',
+        api_views.api_lop_hoc_phan,
+        name='api_lop_hoc_phan'
+    ),
+    path(
+        'api/dang-ky-cua-toi/',
+        api_views.api_dang_ky_cua_toi,
+        name='api_dang_ky_cua_toi'
+    ),
+    path(
+        'api/dang-ky/',
+        api_views.api_dang_ky,
+        name='api_dang_ky'
+    ),
+    path(
+        'api/huy-dang-ky/',
+        api_views.api_huy_dang_ky,
+        name='api_huy_dang_ky'
+    ),
+    path(
+        'api/chuyen-lop/',
+        api_views.api_chuyen_lop,
+        name='api_chuyen_lop'
+    ),
+    path(
+        'api/hoc-phi/',
+        api_views.api_hoc_phi,
+        name='api_hoc_phi'
+    ),
 ]
