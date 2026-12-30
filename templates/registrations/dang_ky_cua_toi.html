@@ -82,15 +82,21 @@
 
                             <td>
                                 {% if dk.trang_thai == 'Đã đăng ký' %}
-                                    <form method="POST"
-                                          action="{% url 'huy_dang_ky' dk.ma_dang_ky %}"
-                                          onsubmit="return confirm('Bạn chắc chắn muốn hủy đăng ký này?');">
-                                        {% csrf_token %}
-                                        <button type="submit"
-                                                class="btn btn-danger btn-sm">
-                                            Hủy đăng ký
-                                        </button>
-                                    </form>
+                                    <div class="d-flex gap-1">
+                                        <a href="{% url 'chuyen_lop_hoc_phan' dk.ma_dang_ky %}"
+                                           class="btn btn-warning btn-sm">
+                                            Chuyển lớp
+                                        </a>
+                                        <form method="POST"
+                                              action="{% url 'huy_dang_ky' dk.ma_dang_ky %}"
+                                              onsubmit="return confirm('Bạn chắc chắn muốn hủy đăng ký này?');">
+                                            {% csrf_token %}
+                                            <button type="submit"
+                                                    class="btn btn-danger btn-sm">
+                                                Hủy đăng ký
+                                            </button>
+                                        </form>
+                                    </div>
                                 {% else %}
                                     <span class="text-muted">Không có</span>
                                 {% endif %}

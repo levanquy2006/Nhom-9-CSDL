@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container-fluid mt-4">
+
+    <h3 class="mb-3">Chuyển lớp học phần</h3>
+
+    <div class="card mb-3">
+        <div class="card-body">
+            <h5>Lớp học phần hiện tại</h5>
+            <p class="mb-1">
+                Mã lớp HP: <strong>{{ dk_cu.lop_hoc_phan.ma_lop_hp }}</strong>
+                — Môn học: <strong>{{ dk_cu.lop_hoc_phan.mon_hoc.ten_mon_hoc }}</strong>
+                ({{ dk_cu.lop_hoc_phan.mon_hoc.so_tin_chi }} tín chỉ)
+            </p>
+            <p class="mb-0">
+                Lịch học: <strong>{{ dk_cu.lop_hoc_phan.lich_hoc }}</strong>
+                | Phòng: <strong>{{ dk_cu.lop_hoc_phan.phong_hoc }}</strong>
+                | Giảng viên: <strong>{{ dk_cu.lop_hoc_phan.giang_vien }}</strong>
+            </p>
+        </div>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-info">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="card">
+        <div class="card-body">
+            <h5 class="mb-3">Danh sách lớp học phần cùng môn đang mở</h5>
+
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-middle">
+                    <thead class="table-primary">
+                        <tr>
+                            <th>Mã lớp HP</th>
+                            <th>Giảng viên</th>
+                            <th>Lịch học</th>
+                            <th>Phòng học</th>
+                            <th>Sĩ số</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for lop in cac_lop_cung_mon %}
+                        <tr>
+                            <td>{{ lop.ma_lop_hp }}</td>
+                            <td>{{ lop.giang_vien }}</td>
+                            <td>{{ lop.lich_hoc }}</td>
+                            <td>{{ lop.phong_hoc }}</td>
+                            <td>{{ lop.si_so_hien_tai }}/{{ lop.si_so_toi_da }}</td>
+                            <td>
+                                {% if lop.si_so_hien_tai < lop.si_so_toi_da %}
+                                <form method="POST"
+                                      onsubmit="return confirm('Xác nhận chuyển sang lớp {{ lop.ma_lop_hp }}?');">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="ma_lop_hp_moi" value="{{ lop.ma_lop_hp }}">
+                                    <button type="submit" class="btn btn-warning btn-sm">
+                                        Chuyển sang lớp này
+                                    </button>
+                                </form>
+                                {% else %}
+                                <span class="badge bg-danger">Đã đủ sĩ số</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="6" class="text-center text-muted py-4">
+                                Hiện chưa có lớp học phần khác cùng môn đang mở để chuyển.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <a href="{% url 'dang_ky_cua_toi' %}" class="btn btn-secondary">
+                Quay lại Học phần của tôi
+            </a>
+        </div>
+    </div>
+
+</div>
+{% endblock %}
